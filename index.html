@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Experiment Decision Kit</title>
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <header>
+      <h1>Experiment Decision Kit</h1>
+      <p>Plan an A/B test, then read it out once. Everything runs in your browser.</p>
+    </header>
+    <main>
+      <section aria-labelledby="plan-title">
+        <h2 id="plan-title">1. Plan</h2>
+        <form id="planner" class="fields">
+          <label>Baseline conversion (%) <input name="baseline" type="number" step="any" value="8" /></label>
+          <label>Minimum effect (percentage points) <input name="mde" type="number" step="any" value="0.6" /></label>
+          <label>Alpha (two-sided) <input name="alpha" type="number" step="any" value="0.05" /></label>
+          <label>Power (%) <input name="power" type="number" step="any" value="80" /></label>
+          <label>Eligible new users per day <input name="traffic" type="number" step="any" value="6000" /></label>
+          <label>Share of traffic in test (%) <input name="share" type="number" step="any" value="100" /></label>
+          <label>Outcome window (days) <input name="window" type="number" step="any" value="14" /></label>
+          <label>Guardrail baseline rate (%) <input name="guardBase" type="number" step="any" value="3" /></label>
+          <label>Guardrail margin (percentage points) <input name="guardMargin" type="number" step="any" value="0.3" /></label>
+        </form>
+        <div id="plan-output" role="status"></div>
+      </section>
+
+      <section aria-labelledby="read-title">
+        <h2 id="read-title">2. Read out</h2>
+        <div class="toolbar">
+          <button type="button" data-example="srm">Example: run 1 (crash bug)</button>
+          <button type="button" data-example="fixed">Example: run 2 (fixed)</button>
+          <label class="file">Import JSON <input id="import" type="file" accept=".json,application/json" /></label>
+          <button type="button" id="export">Export JSON</button>
+        </div>
+        <p class="note">The examples are synthetic data from a seeded generator. Proportion metrics take a count of users; continuous metrics take a mean and standard deviation per user.</p>
+        <form id="experiment">
+          <div class="fields">
+            <label class="wide">Experiment name <input name="name" /></label>
+            <label>Alpha <input name="alpha" type="number" step="any" /></label>
+            <label>Planned users per arm <input name="plannedPerArm" type="number" /></label>
+            <label>Planned enrolment days <input name="plannedDays" type="number" /></label>
+            <label>Enrolment days run <input name="observedDays" type="number" /></label>
+            <label>Intended treatment share (%) <input name="treatmentShare" type="number" step="any" /></label>
+            <label>Control users <input name="usersControl" type="number" /></label>
+            <label>Treatment users <input name="usersTreatment" type="number" /></label>
+          </div>
+          <div class="scroll">
+            <table class="metrics">
+              <thead>
+                <tr>
+                  <th>Role</th><th>Metric</th><th>Type</th><th>Good direction</th>
+                  <th>Min. effect / margin<br /><small>pp for proportions</small></th>
+                  <th>Control count or mean</th><th>Control SD</th>
+                  <th>Treatment count or mean</th><th>Treatment SD</th><th></th>
+                </tr>
+              </thead>
+              <tbody id="metric-rows"></tbody>
+            </table>
+          </div>
+          <div class="toolbar">
+            <button type="button" id="add-metric">Add metric</button>
+            <button type="submit" class="primary">Analyze</button>
+          </div>
+        </form>
+        <div id="errors" role="alert"></div>
+        <div id="results" aria-live="polite"></div>
+      </section>
+    </main>
+    <script type="module" src="/src/ui/main.ts"></script>
+  </body>
+</html>

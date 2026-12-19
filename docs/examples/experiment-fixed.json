@@ -1,0 +1,72 @@
+{
+  "name": "Price-drop alerts, run 2 (crash fixed) [synthetic data]",
+  "alpha": 0.05,
+  "plannedPerArm": 39981,
+  "plannedDays": 14,
+  "observedDays": 14,
+  "treatmentShare": 0.5,
+  "users": {
+    "control": 41885,
+    "treatment": 42115
+  },
+  "primary": {
+    "name": "Booking conversion (14 days)",
+    "higherIsBetter": true,
+    "kind": "proportion",
+    "successes": {
+      "control": 3264,
+      "treatment": 3738
+    },
+    "mde": 0.006
+  },
+  "guardrails": [
+    {
+      "name": "Notification opt-out rate",
+      "higherIsBetter": false,
+      "kind": "proportion",
+      "successes": {
+        "control": 1227,
+        "treatment": 1695
+      },
+      "margin": 0.003
+    },
+    {
+      "name": "Booking revenue per user ($)",
+      "higherIsBetter": true,
+      "kind": "mean",
+      "mean": {
+        "control": 29.845059027735854,
+        "treatment": 34.23590342422346
+      },
+      "sd": {
+        "control": 122.92967539744981,
+        "treatment": 133.06146914114075
+      },
+      "margin": 3
+    }
+  ],
+  "secondary": [
+    {
+      "name": "Returned within 14 days",
+      "higherIsBetter": true,
+      "kind": "proportion",
+      "successes": {
+        "control": 12455,
+        "treatment": 13985
+      }
+    },
+    {
+      "name": "Searches per user",
+      "higherIsBetter": true,
+      "kind": "mean",
+      "mean": {
+        "control": 2.751080339023517,
+        "treatment": 2.7735248723732635
+      },
+      "sd": {
+        "control": 3.415196212638568,
+        "treatment": 3.4107591897244225
+      }
+    }
+  ]
+}

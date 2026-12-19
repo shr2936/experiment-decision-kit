@@ -1,0 +1,13 @@
+{
+  "title": "Experiment Decision Kit",
+  "domain": "Product management",
+  "summary": "Product case study plus a browser tool that plans A/B tests, checks data quality and guardrails, and writes a ship / iterate / stop memo. Statistics verified against SciPy and statsmodels.",
+  "highlights": [
+    "Case study for a fictional travel price-drop alert: PRD, metric tree, rollout and risks",
+    "Worked synthetic example where a sample ratio mismatch and a harmed guardrail block shipping",
+    "A/A simulations: 5.05% false positives with one look, 21.22% with 14 peeks"
+  ],
+  "stack": ["TypeScript", "Vite", "Vitest", "Playwright", "Python (reference values)"],
+  "image": "docs/images/readout.png",
+  "folder": "experiment-decision-kit"
+}
